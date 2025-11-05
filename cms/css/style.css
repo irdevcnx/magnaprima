@@ -1,0 +1,32 @@
+@CHARSET "UTF-8";
+
+
+.login_holder{
+	border:0px solid black;
+	width:50%;
+	float:left;	
+}
+.login_holder div{
+	padding:5px;
+}
+.login_title{
+	border:0px solid black;
+	width:100%;
+	float:left;
+}
+.login_content{
+	border:0px solid black;
+	width:100%;
+	float:left;
+}
+.login_content_title{
+	border:0px solid black;
+	width:100%;
+	float:left;
+}
+
+.login_content_input{
+	border:0px solid black;
+	width:100%;
+	float:left;
+}

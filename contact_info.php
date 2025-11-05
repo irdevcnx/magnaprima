@@ -1,0 +1,1 @@
+<p class="bold" style="line-height:18px;"><i>For more information, please call our Sales Office at +603- 7805 5505 or <br/>send us an e-mail at <a href="mailto:enquiry@magnaprima.com.my">enquiry@magnaprima.com.my</a></i></p>

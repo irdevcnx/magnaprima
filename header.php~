@@ -1,0 +1,374 @@
+<?php 
+error_reporting(E_ALL);
+ini_set("display_errors", "off");
+ini_set("log_errors", "on");
+ini_set("error_log", "log.txt");
+
+include_once("ini.inc.php");
+
+include_once("link.php");
+
+$url="http://".$_SERVER['HTTP_HOST'].$_SERVER['REQUEST_URI'];
+$path = $_SERVER['PHP_SELF'];
+$filename = basename($path);
+?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta name="keywords" content="magna prima, the istana, melbourne properties, serviced apartments, melbourne, boulevard business park, seri jalil, alam d'16, U1 shah alam, one sierra, magna ville, dato rahadian mahmud, klang valley properties" />
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>MAGNA PRIMA BERHAD</title>
+<link REL="SHORTCUT ICON" HREF="images/favicon.ico">
+<script language="javascript" src="../s/javascript/tab-view.js"></script>
+<script language="javascript" src="Script/jquery-1.4.4.min.js"></script>
+<link href="css/tab-view.css" type=text/css rel=stylesheet />
+<link href="style.css" rel="stylesheet" type="text/css" />
+<script>
+
+
+$(function()
+{
+	$(window).bind('load', function()
+	{
+		try{window.clearTimeout(timeoutID);}catch(e){}
+	  	timeoutID = window.setTimeout(prospect_provider, 500); //delay
+	  	
+	  	var side_container_height = $("#side_container").height()+20;
+		//$(".side_element_top").css("height",side_container_height +"px");
+	});
+});
+
+function prospect_provider(){
+	var window_height = $(window).height();
+	var document_height = $(document).height();
+	var without_top_height = document_height-190;
+	//alert(without_top_height);
+	$("#hidden_white_div").css("height",without_top_height+"px");
+}
+
+$(".button-download").live("click", function(e) {
+	var url = $(this).attr("url");
+    e.preventDefault();
+    window.location.href = url;
+});
+
+$(".tab1").live("click", function(e) {
+  	try{window.clearTimeout(timeoutID);}catch(e){}
+  	timeoutID = window.setTimeout(prospect_provider1,300); //delay
+  	function prospect_provider1(){
+  		var box = $(".box_content_1").height()+500;
+  	  	//alert(box);
+  		$("#hidden_white_div").css("height",box+"px");
+  	}
+});
+
+$(".tab2").live("click", function(e) {
+  	try{window.clearTimeout(timeoutID);}catch(e){}
+  	timeoutID = window.setTimeout(prospect_provider1, 300); //delay
+  	function prospect_provider1(){
+  		var box = $(".box_content_2").height()+480;
+  	  	//alert(box);
+  		$("#hidden_white_div").css("height",box+"px");
+  	}
+});
+
+$(".tab3").live("click", function(e) {
+  	try{window.clearTimeout(timeoutID);}catch(e){}
+  	timeoutID = window.setTimeout(prospect_provider1, 300); //delay
+  	function prospect_provider1(){
+  		var box = $(".box_content_3").height()+700;
+  		$("#hidden_white_div").css("height",box+"px");
+  	}
+});
+$(window).scroll(function() {
+	var window_height = $(window).height();
+	var document_height = $(document).height();
+	var without_top_height = document_height-230;
+	//alert(without_top_height);	
+	$("#hidden_white_div").css("height",without_top_height+"px");
+});
+
+$("html").mouseover(function() {
+	var window_height = $(window).height();
+	var document_height = $(document).height();
+	var without_top_height = document_height-230;
+	//alert(without_top_height);
+	
+	$("#hidden_white_div").css("height",without_top_height+"px");
+});
+
+
+
+
+</script>
+</head>
+
+<body >
+<div id="container" align="center">
+<div id="header">
+	<div id="logo"><img src="images/header_05.png" width="373" height="68" align="left" /></div>  
+	<div id="terms" align="right">
+      <p><a href="termsofuse.php" class="terms" style="color:#000000;">Web Terms of Use</a> | <span style="color:#000000;">Privacy Policy</span></p>
+    </div>
+</div>
+
+<?php 
+include("menu.php");
+?>
+
+<!---Start: Content -->
+
+<div id="content_holder" align="left" >
+	<div id='main_subtitle'>
+	<?php 
+	if($filename == 'background.php' || $filename == 'corporate-structure.php' || $filename == 'bod.php' || $filename == 'achievements.php'){
+		if($filename == 'background.php' || $filename == 'corporate-structure.php' || $filename == 'bod.php'){
+			
+			if($filename == 'bod.php'){
+				echo "<div style='margin-left:130px;margin-top:80px;'>BOARD OF <br/>DIRECTORS</div>";
+				$change_banner = 'background-image:url(images/banner/bod.png);margin-top:9px;';
+			}else{
+				$change_banner = 'background-image:url(images/banner/iStock_000014377944Small671X235.jpg);margin-top:9px;';
+			}
+			if($filename == 'background.php'){
+				echo "<div style='margin-left:120px;margin-top:80px;'>COMPANY <br/>BACKGROUND</div>";
+			}else if($filename == 'corporate-structure.php'){
+				echo "<div style='margin-left:140px;margin-top:80px;'>CORPORATE <br/>STRUCTURE</div>";
+			}
+		}elseif($filename == 'achievements.php'){
+			echo "<div style='margin-left:100px;margin-top:80px;'>ACHIEVEMENTS</div>";
+			$change_banner = 'background-image:url(images/banner/iStock_000000918178Small671X235.jpg);margin-top:9px;';
+		}
+	}elseif($filename == 'annual-report.php' || $filename == 'qtr-report.php' || $filename == 'interactivechart.php' || $filename == 'contact.php' || $filename == 'announcement.php'){
+		echo "INVESTOR RELATIONS";
+	}elseif($filename == 'the-istana.php' ||
+			$filename == 'boulevard_business_park.php' ||
+			$filename == 'one_sierra.php' ||
+			$filename == 'seri_jalil.php' ||
+			$filename == 'alam_d16.php' ||
+			$filename == 'metro_prima.php' ||
+			$filename == 'the_avare_klcc.php' ||
+			$filename == 'magna_ville.php' ||
+			$filename == 'prima_u1.php' 
+			
+			){
+		if($filename == 'the-istana.php'){
+			echo "<div style='margin-left:120px;margin-top:65px;'>NEW<br/>PROPERTY</div>";
+		}else if($filename == 'boulevard_business_park.php'){
+			echo "<div style='margin-left:120px;margin-top:65px;'>NEW<br/>PROPERTY</div>";
+		}else if($filename == 'one_sierra.php'){
+			echo "<div style='margin-left:120px;margin-top:65px;'>CURRENT<br/>PROPERTY</div>";
+		}else if($filename == 'seri_jalil.php'){
+			echo "<div style='margin-left:120px;margin-top:65px;'>CURRENT<br/>PROPERTY</div>";
+		}else if($filename == 'alam_d16.php'){
+			echo "<div style='margin-left:120px;margin-top:65px;'>CURRENT<br/>PROPERTY</div>";
+		}else if($filename == 'metro_prima.php'){
+			echo "<div style='margin-left:120px;margin-top:65px;'>COMPLETED<br/>PROPERTY</div>";
+		}else if($filename == 'the_avare_klcc.php'){
+			echo "<div style='margin-left:120px;margin-top:65px;'>COMPLETED<br/>PROPERTY</div>";
+		}else if($filename == 'magna_ville.php'){
+			echo "<div style='margin-left:120px;margin-top:65px;'>COMPLETED<br/>PROPERTY</div>";
+		}else if($filename == 'prima_u1.php'){
+			echo "<div style='margin-left:120px;margin-top:65px;'>COMPLETED<br/>PROPERTY</div>";
+		}
+		
+		$change_banner = 'background-image:url(images/banner/Property.jpg);margin-top:9px;';
+
+	}elseif($filename == 'about_us.php' ||
+			$filename == 'construction_the_avare.php' ||
+			$filename == 'construction_magna_ville.php' ||
+			$filename == 'construction_prima_u1.php' ||
+			$filename == 'construction_boulevard_business_park.php' ||
+			$filename == 'construction_metro_prima.php' ||
+			$filename == 'construction_one_sierra.php' ||
+			$filename == 'construction_alam_d16.php' ||
+			$filename == 'construction_seri_jalil.php' ||
+			$filename == 'leisure_developement.php' ||
+			$filename == 'infrastructure_dev.php' ||
+			$filename == 'quarrying_work.php' ||
+			$filename == 'earth_work.php' ||
+			$filename == 'dredging_work.php' ||
+			$filename == 'dam_construction.php' 
+			){
+		if($filename == 'about_us.php'){		
+			echo "<div style='margin-left:-320px;margin-top:75px;'>ABOUT US</div>";
+		}else if($filename == 'construction_the_avare.php'){		
+			echo "<div style='margin-left:-320px;margin-top:55px;'>RESIDENTIAL <br/>& COMMERCIAL <br/> DEVELOPMENT</div>";
+		}else if($filename == 'construction_prima_u1.php'){		
+			echo "<div style='margin-left:-320px;margin-top:55px;'>RESIDENTIAL <br/>& COMMERCIAL <br/> DEVELOPMENT</div>";
+		}else if($filename == 'construction_boulevard_business_park.php'){		
+			echo "<div style='margin-left:-320px;margin-top:55px;'>RESIDENTIAL <br/>& COMMERCIAL <br/> DEVELOPMENT</div>";
+		}else if($filename == 'construction_metro_prima.php'){		
+			echo "<div style='margin-left:-320px;margin-top:55px;'>RESIDENTIAL <br/>& COMMERCIAL <br/> DEVELOPMENT</div>";
+		}else if($filename == 'construction_magna_ville.php'){		
+			echo "<div style='margin-left:-320px;margin-top:55px;'>RESIDENTIAL <br/>& COMMERCIAL <br/> DEVELOPMENT</div>";
+		}else if($filename == 'construction_one_sierra.php'){		
+			echo "<div style='margin-left:-320px;margin-top:55px;'>RESIDENTIAL <br/>& COMMERCIAL <br/> DEVELOPMENT</div>";
+		}else if($filename == 'construction_alam_d16.php'){		
+			echo "<div style='margin-left:-320px;margin-top:55px;'>RESIDENTIAL <br/>& COMMERCIAL <br/> DEVELOPMENT</div>";
+		}else if($filename == 'construction_seri_jalil.php'){		
+			echo "<div style='margin-left:-320px;margin-top:55px;'>RESIDENTIAL <br/>& COMMERCIAL <br/> DEVELOPMENT</div>";
+		}else if($filename == 'leisure_developement.php'){		
+			echo "<div style='margin-left:-320px;margin-top:75px;'>CIVIL ENGINEERING</div>";
+		}else if($filename == 'infrastructure_dev.php'){		
+			echo "<div style='margin-left:-320px;margin-top:75px;'>CIVIL ENGINEERING</div>";
+		}else if($filename == 'quarrying_work.php'){		
+			echo "<div style='margin-left:-320px;margin-top:75px;'>CIVIL ENGINEERING</div>";
+		}else if($filename == 'earth_work.php'){		
+			echo "<div style='margin-left:-320px;margin-top:75px;'>CIVIL ENGINEERING</div>";
+		}else if($filename == 'dredging_work.php'){		
+			echo "<div style='margin-left:-320px;margin-top:75px;'>CIVIL ENGINEERING</div>";
+		}else if($filename == 'dam_construction.php'){		
+			echo "<div style='margin-left:-320px;margin-top:75px;'>CIVIL ENGINEERING</div>";
+		}
+		$change_banner = 'background-image:url(images/banner/construction_banner.jpg);margin-top:9px;';
+		
+	}elseif($filename == 'property_management.php' ||
+			$filename == 'trading.php'
+			){
+		if($filename == 'property_management.php'){		
+			echo "<div style='margin-left:100px;margin-top:75px;'>PROPERTY <br/>MANAGEMENT</div>";
+		}else if($filename == 'trading.php'){		
+			echo "<div style='margin-left:100px;margin-top:75px;'>TRADING</div>";
+		}
+	}elseif($filename == 'news_clipping.php' ||
+			$filename == 'press_kit.php'
+			){
+		if($filename == 'news_clipping.php'){
+			echo "<div style='margin-left:166px;margin-top:75px;'>NEWS <br/>CLIPPINGS</div>";
+		}else if($filename == 'press_kit.php'){
+			echo "<div style='margin-left:176px;margin-top:75px;'>PRESS KIT</div>";
+		}
+		$change_banner = 'background-image:url(images/banner/media_room_resized.png);margin-top:9px;';
+	}elseif($filename == 'career.php'
+			){
+		echo "<div style='margin-left:190px;margin-top:75px;'>CAREER</div>";
+		$change_banner = 'background-image:url(images/banner/Career_revised.jpg);margin-top:9px;';
+	}elseif($filename == 'location_map.php' ||
+			$filename == 'feedback.php'
+			){
+		if($filename == 'location_map.php'){
+			echo "<div style='margin-left:86px;margin-top:75px;'>LOCATION MAP</div>";
+		}else if($filename == 'feedback.php'){
+			echo "<div style='margin-left:126px;margin-top:75px;'>FEEDBACK</div>";
+		}
+		$change_banner = 'background-image:url(images/banner/career_resized.png);margin-top:9px;';
+	}
+	?>
+	</div>
+
+	<div id="banner_holder" style='<?php echo $change_banner;?>; '></div>
+	
+    <div id="banner_shadow"><img src="images/banner_22.png" width="669" height="9" /></div>    
+<!--Start: sidebar-->	
+    <div id="sidebar" style='border:0px solid black;' >
+    	<div id='hidden_white_div' style='position:absolute; width:279px; background-color:white; z-index:-5;' ></div>
+        <div>
+        	<div class="sidebar_title">Register Interest</div>    	
+        	<div class="side_element"><img src="images/sidebar_21.png" width="12" height="42" /></div>
+        </div>
+        <div>
+        <div class="sidebar_content_top">
+        	<div id="side_container">
+	        	
+		        	<div style=" height:280px;border:0px solid black;" align="right" >
+		        		<br/>
+			        	<iframe scrolling="no" frameborder="0" name="myframe" id="frame1" src="<?php echo $corp_link;?>alternative_register.php" style='margin-top:-10px;overflow:hidden;border:0px;height:400px;width:260px;'></iframe>
+					</div>
+		       
+       
+            
+           </div>
+        </div>
+        <div class="side_element_top" align="left" style='height:280px;'></div>
+        </div>
+        
+        <div>
+        <div class="sidebar_title">Property News</div>    	
+        <div class="side_element"><img src="images/sidebar_21.png" width="12" height="42" /></div>
+        </div>
+        <div>
+        <div class="sidebar_content">
+        	<div id="side_container">
+        	<div id='side_container_inner'></div>
+        	<?php 
+        		$main_announcement_link = $ir_link.'prospect_news_db.php';
+				$page = file_get_contents($main_announcement_link);
+				echo $page;
+		     
+        	
+        	/*?>
+            <p><a href="#" class="news_title">Magna Prima plans projects worth RM700mil GDV next year</a><br />
+            <span class="news_date">9 Dec 2011</span></p>
+            <p><a href="#" class="news_title">Magna Prima to sell 94 shop offices</a><br />
+            <span class="news_date">27 Dec 2011</span></p>
+            <p><a href="#" class="news_title">Magna Prima upbeat on Aussie property</a><br />
+            <span class="news_date">2 Jan 2012</span></p>
+            <p><a href="#" class="news_title">Magna Prima plans projects worth RM700mil GDV next year</a><br />
+            <span class="news_date">9 Dec 2011</span></p>
+            <?php */?>
+            
+           </div>
+        </div>
+        </div>
+        
+        <div>
+	        <div class="sidebar_title">Bursa Announcements</div>    	
+	        	<div class="side_element"><img src="images/sidebar_21.png" width="12" height="42" /></div>
+	        </div>
+	        <div>
+	        	<div class="sidebar_content">
+	        	<?php 
+        		$main_announcement_link = $ir_link.'subpage_announcement.php';
+				$page = file_get_contents($main_announcement_link);
+				echo $page;
+		    ?>
+       
+            <p><br />
+            <?php 
+            echo "<a href='$ir_link"."announcement.php' class='more'>MORE&nbsp;&raquo;</a>";
+            ?></p>
+	        </div>
+        </div>
+        
+         <div >
+	        <div class="sidebar_title">Email Alert</div>    	
+	        	<div class="side_element"><img src="images/sidebar_21.png" width="12" height="42" /></div>
+	        </div>	        
+	        <div >
+	        
+	        	<div class="sidebar_content">
+	        	<div style=" height:150px;border:0px solid black;" align="right" >
+	        		<p style='text-align:left;'>Subscribe to our email alerts to receive our latest announcements</p>
+		        	<iframe scrolling="no" frameborder="0" name="myframe" id="frame1" src="<?php echo $ir_link;?>emailbox.php" style='margin-top:-10px;overflow:hidden;border:0px;height:130px;width:260px;'></iframe>
+				</div>
+	        </div>
+        </div>
+
+    </div>
+ <?php /*?>  
+<!--End: sidebar-->	
+<!--Start:  Submenu-->	
+	<div id="submenu_holder" style="vertical-align:middle;">
+    	<div class="submenu" align="left">
+    	<li class="submenu" >Commonwealth<br />Games Village</li>
+        <li class="submenu_divider">&nbsp;</li>
+        <li class="submenu">Hospital Construction</li>
+        <li class="submenu_divider">&nbsp;</li>
+        <li class="submenu">ADTEC Shah Alam<br />Construction</li>
+        <li class="submenu_divider">&nbsp;</li>
+        <li class="submenu">ILP Pedas<br />Construction</li>
+        <li class="submenu_divider">&nbsp;</li>
+        <li class="submenu">Highways &amp;<br />Access Roads</li>
+    	</div> 
+    </div>
+
+<!--End:  Submenu-->
+
+<?php */?>
+<div id="body_content">
+<?php 
+include("lightbox_common.php");
+
+?>
